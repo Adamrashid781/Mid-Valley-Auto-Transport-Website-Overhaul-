@@ -7,9 +7,35 @@ const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { DatabaseSync } = require("node:sqlite");
+const nodemailer = require("nodemailer");
 
 const PORT = process.env.PORT || 3000;
 const SITE_DIR = path.join(__dirname, "..");
+
+
+ // Contact email configuration
+const emailConfigured = Boolean(
+    process.env.SMTP_HOST &&
+    process.env.SMTP_USER &&
+    process.env.SMTP_PASS &&
+    process.env.CONTACT_TO_EMAIL
+);
+
+const contactMailer = nodemailer.createTransport(
+    emailConfigured
+        ? {
+            host: process.env.SMTP_HOST,
+            port: Number(process.env.SMTP_PORT || 587),
+            secure: Number(process.env.SMTP_PORT || 587) === 465,
+            requireTLS: true,
+            auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS
+            }
+        }
+        : { jsonTransport: true }
+);
+
 
 // 1. Open the database file (created automatically the first time).
 const db = new DatabaseSync(path.join(SITE_DIR, "accounts.db"));
@@ -104,6 +130,59 @@ async function login(req, res) {
     sendJson(res, 200, { accountId: user.account_id, firstName: user.first_name });
 }
 
+
+ // Receive Contact form messages.
+async function contact(req, res) {
+    const data = await readJson(req);
+
+    const firstName = String(data.firstName || "").trim();
+    const lastName = String(data.lastName || "").trim();
+    const email = String(data.email || "").trim();
+    const organization = String(data.organization || "").trim();
+    const inquiryType = String(data.inquiryType || "").trim();
+    const message = String(data.message || "").trim();
+
+    // Validate the required Contact form fields.
+    if (!firstName || !lastName ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !inquiryType || !message) {
+        return sendJson(res, 400, {
+            error: "Please complete all required fields."
+        });
+    }
+
+    // Build a test email using the existing Contact form information.
+    const info = await contactMailer.sendMail({
+    from: emailConfigured ? process.env.SMTP_USER : "contact@midvalley.example",
+    to: emailConfigured ? process.env.CONTACT_TO_EMAIL : "business@midvalley.example",
+    replyTo: email,
+        subject: "Contact Form: " + inquiryType.replace(/[\r\n]/g, " "),
+        text: [
+            `Name: ${firstName} ${lastName}`,
+            `Email: ${email}`,
+            `Organization: ${organization || "Not provided"}`,
+            `Type of Inquiry: ${inquiryType}`,
+            "",
+            "Message:",
+            message
+        ].join("\n")
+    });
+
+    // Report whether the message was sent through SMTP or generated locally.
+console.log(
+    emailConfigured ? "Contact email submitted to SMTP:" : "Contact test email generated:",
+    info.messageId
+);
+
+return sendJson(res, 200, {
+    success: true,
+    message: emailConfigured
+        ? "Your message has been submitted successfully."
+        : "Contact form processed in test mode. No real email was sent."
+});
+}
+
+
 //    Send website files (HTML, CSS, images, and .js only from the js folder).
 //    server.js and accounts.db are never sent.
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript",
@@ -129,6 +208,7 @@ http.createServer(async (req, res) => {
     try {
         if (req.method === "POST" && req.url === "/api/register") return await register(req, res);
         if (req.method === "POST" && req.url === "/api/login") return await login(req, res);
+        if (req.method === "POST" && req.url === "/api/contact") return await contact(req, res);
         if (req.method === "GET") return serveFile(req, res);
         res.writeHead(405); res.end();
     } catch {
