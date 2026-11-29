@@ -509,6 +509,17 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
 
 /* ---------- Login Page  ---------- */
 
+/* This covers the message on the login box */
+.login-box #form-message {
+    text-align: center;
+    margin: 12px 0 0;
+    padding: 0 24px;
+}
+
+.login-box #form-message.error {
+    color: #b00020;
+}
+
 /* This covers the media and background for the page */
 @media (min-width:1601px) {
     .login .nav-logo{width:433px;margin-top:3px}

@@ -101,7 +101,47 @@ async function login(req, res) {
     if (!user || !checkPassword(String(data.password || ""), user.password_hash)) {
         return sendJson(res, 401, { error: "Email or password is incorrect." });
     }
+
+    // Give the browser a random session key in a cookie. HttpOnly = page scripts can't read it.
+    const token = crypto.randomBytes(32).toString("hex");
+    sessions.set(token, { accountId: user.account_id, expires: Date.now() + SESSION_MS });
+    res.setHeader("Set-Cookie",
+        `session=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_MS / 1000}`);
     sendJson(res, 200, { accountId: user.account_id, firstName: user.first_name });
+}
+
+// 8. SESSIONS: remember who is logged in. Kept in memory, so restarting
+//    server.js logs everyone out (fine for local testing).
+const sessions = new Map();                   // token: { accountId, expires }
+const SESSION_MS = 7 * 24 * 60 * 60 * 1000;   // stay logged in for 7 days
+ 
+function getSession(req) {
+    const match = (req.headers.cookie || "").match(/(?:^|;\s*)session=([a-f0-9]+)/);
+    const session = match && sessions.get(match[1]);
+    if (!session) return null;
+    if (session.expires < Date.now()) { sessions.delete(match[1]); return null; }
+    return { token: match[1], ...session };
+}
+ 
+// Profile page asks "who am I?". Never sends the password hash.
+function me(req, res) {
+    const session = getSession(req);
+    if (!session) return sendJson(res, 401, { error: "Not logged in." });
+    const user = db.prepare(
+        "SELECT account_id, first_name, last_name, email, created_at FROM users WHERE account_id = ?"
+    ).get(session.accountId);
+    if (!user) return sendJson(res, 401, { error: "Not logged in." });
+    sendJson(res, 200, {
+        accountId: user.account_id, firstName: user.first_name, lastName: user.last_name,
+        email: user.email, createdAt: user.created_at
+    });
+}
+ 
+function logout(req, res) {
+    const session = getSession(req);
+    if (session) sessions.delete(session.token);
+    res.setHeader("Set-Cookie", "session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0");
+    sendJson(res, 200, { ok: true });
 }
 
 //    Send website files (HTML, CSS, images, and .js only from the js folder).
@@ -129,6 +169,8 @@ http.createServer(async (req, res) => {
     try {
         if (req.method === "POST" && req.url === "/api/register") return await register(req, res);
         if (req.method === "POST" && req.url === "/api/login") return await login(req, res);
+        if (req.method === "POST" && req.url === "/api/logout") return logout(req, res);
+        if (req.method === "GET"  && req.url === "/api/me") return me(req, res);
         if (req.method === "GET") return serveFile(req, res);
         res.writeHead(405); res.end();
     } catch {
