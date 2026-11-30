@@ -1,2 +1,10 @@
 .DS_Store
 accounts.db
+
+# Email credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/

@@ -1,0 +1,25 @@
+{
+  "name": "mid-valley-auto-transport-website-overhaul-",
+  "version": "1.0.0",
+  "description": "This is the repository for all the code we will use in the overhaul for the Mid Valley Auto Transport website for our senior project",
+  "main": "js/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node js/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adamrashid781/Mid-Valley-Auto-Transport-Website-Overhaul-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Adamrashid781/Mid-Valley-Auto-Transport-Website-Overhaul-/issues"
+  },
+  "homepage": "https://github.com/Adamrashid781/Mid-Valley-Auto-Transport-Website-Overhaul-#readme",
+  "dependencies": {
+    "nodemailer": "^10.6.1"
+  }
+}

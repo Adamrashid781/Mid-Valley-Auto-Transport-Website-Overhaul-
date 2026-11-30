@@ -31,8 +31,8 @@
             <h1>Get in Touch</h1>
             <p class="introduction">Reach out, share a question or provide feedback. Fill out the form and we'll respond as soon as possible.</p>
 
-            <form class="contact-form" action="#" method="post">
-                <div class="row">
+                <form class="contact-form" id="contact-form" action="/api/contact" method="post">
+                    <div class="row">
                     <div class="field">
                         <label for="first-name">First Name</label>
                         <input type="text" id="first-name" name="first-name" autocomplete="given-name" required>
@@ -68,5 +68,51 @@
             </form>
         </main>
     </div>
+
+    <script>
+        const contactForm = document.getElementById("contact-form");
+
+        contactForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+
+            const formData = new FormData(contactForm);
+
+            const data = {
+                firstName: formData.get("first-name"),
+                lastName: formData.get("last-name"),
+                email: formData.get("email"),
+                organization: formData.get("organization"),
+                inquiryType: formData.get("inquiry-type"),
+                message: formData.get("message")
+            };
+
+            try {
+                const response = await fetch("/api/contact", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || "Unable to process your message.");
+                }
+
+                alert(result.message);
+                contactForm.reset();
+
+            } catch (error) {
+                alert(error.message || "Something went wrong. Please try again.");
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
 </body>
 </html>
