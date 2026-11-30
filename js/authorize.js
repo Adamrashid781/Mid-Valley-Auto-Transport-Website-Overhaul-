@@ -66,5 +66,29 @@ if (loginForm) {
         });
         if (reply.error) return showMessage(reply.error, true);
         showMessage("Welcome back, " + reply.firstName + "!", false);
+        setTimeout(() => { location.href = "profile.html"; }, 800);
     });
 }
+
+// Profile page: only for logged-in users. Not logged in, so send them to login.
+if (document.body.classList.contains("profile")) {
+    fetch(API_URL + "/api/me")
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(user => {
+            // Fill in what we know. Remove these lines if your team wires the fields differently.
+            const nameBox  = document.querySelector('#account-info input[type="text"]');
+            const emailBox = document.querySelector('#account-info input[type="email"]');
+            if (nameBox)  nameBox.value  = user.firstName + " " + user.lastName;
+            if (emailBox) emailBox.value = user.email;
+        })
+        .catch(() => { location.href = "login.html"; });
+}
+ 
+// Any element with class "logout" (a link or button) logs the user out.
+document.querySelectorAll(".logout").forEach(el => {
+    el.addEventListener("click", async (event) => {
+        event.preventDefault();
+        await post("/api/logout", {});
+        location.href = "login.html";
+    });
+});
