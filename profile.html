@@ -2,25 +2,10 @@
 <html lang="en">
 <body class="profile">
     <div class="page">
-        <header class="site-header light">
-            <nav class="nav" aria-label="Main">
-                <a class="nav-logo" href="index.html">
-                    <img src="assets/nav-logo-color.png" width="433" height="158" alt="Mid Valley Auto Transport Inc. - Home">
-                </a>
-                <ul class="nav-links">
-                        <li><a href="about-us.html">About Us</a></li>
-                        <li><a href="services.html">Services</a></li>
-                        <li><a href="getquote.html">Get A Quote</a></li>
-                        <li><a href="termsandconditions.html">Terms &amp; Conditions</a></li>
-                        <li><a href="reviews.html">Reviews</a></li>
-                        <!--TODO: add an "if: logged in then: current page == profile", for now, i will 
-                        make it so the account button routes here, instead of accnt creation page. We also
-                        need to make "if logged in" checks for other pages so that the accnt page routes here-->
-                        <li><a href="profile.html">Account</a></li>
-                </ul>
-                <a class="nav-cta" href="contact.html">CONTACT</a>
-            </nav>
-        </header>
+        <site-header theme="light">
+            <link rel="stylesheet" href="styles.css">
+            <script src="js/layout.js" defer></script>
+        </site-header>
         <main class="profile-main">
             <div class="tabs">
                 <button class="tab active" data-tab="account-info">Account</button>
