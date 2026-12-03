@@ -379,7 +379,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
 }
 
 /* Reset password: new password page */
-.reset-new{background:var(--bg) 22% 40%/129% auto no-repeat;align-items:center}
+.reset-new{background:url("../assets/reset-new-bg.png") 22% 40%/129% auto no-repeat;align-items:center}
 .reset-new .reset-card{padding-top:88px}
 .reset-new .reset-card input+label+input{margin-top:55px}
 .reset-new .submit{margin-top:26px}
@@ -438,7 +438,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
 .t-card figcaption{font-weight:600;text-align:center;margin-top:24px}
 
 /* ---------- Get a quote ---------- */
-.quote-main{position:relative;min-height:995px;background:var(--bg) center/cover no-repeat;display:flex;justify-content:center;align-items:center;padding:60px 20px}
+.quote-main{position:relative;min-height:995px;background:url("../assets/quote-bg.png") center/cover no-repeat;display:flex;justify-content:center;align-items:center;padding:60px 20px}
 .q-form{width:1360px;min-height:824px;background:rgba(217,217,217,.9);border-radius:100px;padding:45px 44px 21px 43px;display:flex;flex-direction:column}
 .q-form fieldset{border:0;margin:0;padding:0;min-width:0}
 .q-user{background:#d9d9d9;border-radius:50px;min-height:118px;display:flex;justify-content:space-between;align-items:center;padding:8px 52px 8px 43px!important}
@@ -478,7 +478,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
 /* ---------- Account Page ---------- */
 
 /* This covers the background media */
-.account .photo-main{min-height:calc(100vh - 164px);background:#333 url("assets/account-bg.png") center/cover no-repeat;display:flex;justify-content:center;align-items:flex-start;padding:113px 20px 64px}
+.account .photo-main{min-height:calc(100vh - 164px);background:#333 url("../assets/account-bg.png") center/cover no-repeat;display:flex;justify-content:center;align-items:flex-start;padding:113px 20px 64px}
 
 @media (max-width: 1100px) {
     .account .photo-main{min-height:0;padding:48px 16px}
@@ -535,7 +535,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
     .login-box .btn-black{width:130px;height:56px;font-size:28px}
 }
 
-.login .photo-main{min-height:calc(100vh-164px);background:#333 url("assets/login-bg.png") center/cover no-repeat;display:flex;justify-content:center;align-items:flex-start;padding:196px 20px 64px}
+.login .photo-main{min-height:calc(100vh-164px);background:#333 url("../assets/login-bg.png") center/cover no-repeat;display:flex;justify-content:center;align-items:flex-start;padding:196px 20px 64px}
 
 /* This covers the login box and buttons */
 .login-box{width:500px;background:#c4c4c4;border-radius:50px;padding:26px 0 30px;display:flex;flex-direction:column}
@@ -590,7 +590,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
     max-width: none;
     margin: 0;
     padding-top: 0;
-    background-image: var(--bg);
+    background-image: url("../assets/reviews-bg.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -882,7 +882,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #51b3
 
 
 /* ---------- Profile Page (MVATW-103) ---------- */
-.profile-main{min-height:calc(100vh - 164px);background:#333 url("assets/account-bg.png") center/cover no-repeat;display:flex;flex-direction:column;align-items:center;padding:113px 20px 64px}
+.profile-main{min-height:calc(100vh - 164px);background:#333 url("../assets/account-bg.png") center/cover no-repeat;display:flex;flex-direction:column;align-items:center;padding:113px 20px 64px}
 
 /* Tabs: pill buttons, active one matches .btn-black */
 .profile .tabs{display:flex;gap:16px;margin-bottom:24px}
